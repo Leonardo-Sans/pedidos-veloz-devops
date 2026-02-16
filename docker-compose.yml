@@ -1,0 +1,18 @@
+version: '3.9'
+services:
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+  pedidos:
+    build: ./pedidos
+  pagamentos:
+    build: ./pagamentos
+  estoque:
+    build: ./estoque
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: pedidos
